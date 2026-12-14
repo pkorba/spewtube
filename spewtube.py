@@ -68,7 +68,7 @@ class SpewTubeBot(Plugin):
             info = await self._parse_yt_info(info)
             content = await self._prepare_message(info)
 
-            await evt.reply(content)
+            await evt.reply(content, extra_content={"m.url_previews": []})
 
     @command.new(name="yt", aliases=["youtube"], help="Search on YouTube")
     @command.argument("query", pass_raw=True, required=True)
@@ -86,7 +86,7 @@ class SpewTubeBot(Plugin):
         info = await self._parse_yt_info(info)
         content = await self._prepare_message(info)
 
-        await evt.reply(content)
+        await evt.reply(content, extra_content={"m.url_previews": []})
 
     @command.new(name="sp", aliases=["spotify"], help="Search on Spotify")
     @command.argument("query", pass_raw=True, required=True)
@@ -104,7 +104,7 @@ class SpewTubeBot(Plugin):
         info = await self._parse_sp_info(info)
         content = await self._prepare_message(info)
 
-        await evt.reply(content)
+        await evt.reply(content, extra_content={"m.url_previews": []})
 
     @command.new(name="music", help="Search on YouTube and Spotify")
     @command.argument("query", pass_raw=True, required=True)
@@ -130,7 +130,7 @@ class SpewTubeBot(Plugin):
 
         content = await self._prepare_music_message(yt_info, sp_info)
 
-        await evt.reply(content)
+        await evt.reply(content, extra_content={"m.url_previews": []})
 
     async def _prepare_music_message(
             self,
@@ -477,6 +477,7 @@ class SpewTubeBot(Plugin):
             return await response.read()
         except ClientError as e:
             self.log.error(f"Downloading image - connection failed: {e}")
+            return None
 
     async def _get_content_type(self, data: bytes) -> Any:
         """
